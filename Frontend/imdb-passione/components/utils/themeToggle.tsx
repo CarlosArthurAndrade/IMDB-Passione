@@ -28,10 +28,13 @@ export default function ThemeToggle() {
   const isDark = resolvedTheme === "dark";
 
   return (
-    <button
+    <motion.button
       type="button"
       onClick={toggle}
       aria-label={isDark ? "Ativar tema claro" : "Ativar tema escuro"}
+      whileHover={{ scale: 1.15 }}
+      whileTap={{ scale: 0.9 }}
+      transition={{ type: "spring", stiffness: 400, damping: 17 }}
       className="relative w-5 h-5 flex items-center justify-center"
     >
       <AnimatePresence mode="wait" initial={false}>
@@ -59,6 +62,6 @@ export default function ThemeToggle() {
           </motion.span>
         )}
       </AnimatePresence>
-    </button>
+    </motion.button>
   )
 }

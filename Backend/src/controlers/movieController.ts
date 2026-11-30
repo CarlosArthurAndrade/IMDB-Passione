@@ -15,6 +15,15 @@ export const ListMovies = async (_req: Request, res: Response) => {
     }
 }
 
+export const ListMoviesIds = async (_req: Request, res: Response) => {
+    try {
+        const ids = await collections.movies?.distinct('_id')
+        res.status(Code.OK).send(new HttpResponse<ObjectId[]>(Code.OK, Status.OK, 'Filmes encontrados', ids))
+    } catch (error: unknown) {
+        res.status(Code.BAD_REQUEST).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error));
+    }
+}
+
 export const GetMovieById = async (req: Request, res: Response) => {
     try {
         const { id } = req.body

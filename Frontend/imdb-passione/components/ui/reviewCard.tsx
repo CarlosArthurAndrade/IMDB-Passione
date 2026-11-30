@@ -32,7 +32,7 @@ export default function ProfileReviewCard(review: ReviewCardProps) {
                         type="button"
                         aria-label="Editar avaliação"
                         title="Editar"
-                        onClick={() => review.handleEdit()}
+                        onClick={() => review.handleEdit!()}
                         className="flex h-8 w-8 items-center justify-center rounded-full border border-neutral-200 bg-white/60 text-neutral-500 transition-all duration-200 hover:scale-110 hover:border-purple-400 hover:bg-purple-500/10 hover:text-purple-500 dark:border-white/10 dark:bg-white/5 dark:text-white/60 dark:hover:border-purple-400/50 dark:hover:text-purple-300"
                     >
                         <FiEdit2 size={14} />
@@ -42,7 +42,7 @@ export default function ProfileReviewCard(review: ReviewCardProps) {
                         type="button"
                         aria-label="Excluir avaliação"
                         title="Excluir"
-                        onClick={() => review.handleDelete()}
+                        onClick={() => review.handleDelete!()}
                         className="flex h-8 w-8 items-center justify-center rounded-full border border-neutral-200 bg-white/60 text-neutral-500 transition-all duration-200 hover:scale-110 hover:border-red-400 hover:bg-red-500/10 hover:text-red-500 dark:border-white/10 dark:bg-white/5 dark:text-white/60 dark:hover:border-red-400/50 dark:hover:text-red-400"
                     >
                         <FiTrash2 size={14} />

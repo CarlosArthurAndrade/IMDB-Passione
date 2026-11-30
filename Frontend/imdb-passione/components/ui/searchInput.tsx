@@ -18,7 +18,7 @@ export default function SearchInput({ placeholder, onChange }: SearchCardInputPr
     }
     
     return (
-        <div className="search-bar flex w-full max-w-2xl items-center gap-2 rounded-xl px-4 my-5 box-border">
+        <div className="search-bar flex w-full max-w-4xl items-center gap-2 rounded-xl px-4 my-5 box-border">
             <IoSearchOutline className="shrink-0 text-lg opacity-60" aria-hidden />
             <input
                 type="search"
