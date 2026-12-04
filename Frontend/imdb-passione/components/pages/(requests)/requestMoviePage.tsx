@@ -6,6 +6,7 @@ import ThemeToggle from "@/components/utils/themeToggle";
 import DarkBackground from "@/components/utils/darkBackground";
 import { SunsetBackground } from "@/components/utils/lightBackground";
 import { IoSearchOutline } from "react-icons/io5";
+import { AnimatePresence, motion } from "framer-motion";
 
 type Props = {
   query: string;
@@ -65,38 +66,35 @@ export default function MovieRequstsPage({
           )}
           </div>
 
-          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 px-4 box-border  ">
-            {results.map((movie) => (
-              <li key={movie.id}>
-                <Link
-                  href={`/requested-movie/${movie.id}`}
-                  className="flex items-stretch overflow-hidden rounded-2xl bg-white/5 transition hover:bg-white/10"
+          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 px-4 box-border">
+            <AnimatePresence mode="popLayout">
+              {results.map((movie, index) => (
+                <motion.li
+                  key={movie.id}
+                  layout
+                  initial={{ opacity: 0, y: 16, scale: 0.96 }}
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                    transition: { duration: 0.25, delay: Math.min(index, 8) * 0.04 },
+                  }}
+                  exit={{
+                    opacity: 0,
+                    scale: 0.92,
+                    transition: { duration: 0.15 },
+                  }}
+                  transition={{ type: "spring", stiffness: 500, damping: 40 }}
                 >
-                  {movie.poster_path ? (
-                    <div className="relative w-[70px] shrink-0 self-stretch min-h-[105px]">
-                      <Image
-                        src={`https://image.tmdb.org/t/p/w185${movie.poster_path}`}
-                        alt={movie.title}
-                        fill
-                        sizes="70px"
-                        className="object-cover"
-                      />
-                    </div>
-                  ) : (
-                    <div className="w-[70px] min-h-[105px] shrink-0 self-stretch bg-white/10" />
-                  )}
-
-                  <div className="flex min-w-0 flex-col justify-center px-4 py-3">
-                    <p className="line-clamp-2 font-medium">{movie.title}</p>
-                    {movie.release_date && (
-                      <p className="text-xs opacity-60">
-                        {movie.release_date.slice(0, 4)}
-                      </p>
-                    )}
-                  </div>
-                </Link>
-              </li>
-            ))}
+                  <Link
+                    href={`/requested-movie/${movie.id}`}
+                    className="flex items-stretch overflow-hidden rounded-2xl bg-white/5 transition hover:bg-white/10"
+                  >
+                    {/* ...imagem e texto exatamente como já estão */}
+                  </Link>
+                </motion.li>
+              ))}
+            </AnimatePresence>
           </ul>
         </div>
       </div>

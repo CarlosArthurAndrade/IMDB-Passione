@@ -32,6 +32,7 @@ export default function MovieRequestsPageService() {
           token!
         );
         if (res?.statusCode === 200 && Array.isArray(res.data)) {
+          console.log(res.data)
           setAddedIds(new Set(res.data));
         }
       } catch {
