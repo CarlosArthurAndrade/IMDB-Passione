@@ -1,7 +1,6 @@
 "use client"
-import { Movie } from "@/interfaces/(main-page)/mainPageInterfaces";
-import { useEffect, useState } from "react";
-import { postData } from "../utils/httpRequests/httpRequests";
+import { useEffect, useMemo, useState } from "react";
+import { getData, postData } from "../utils/httpRequests/httpRequests";
 
 const DEBOUNCE_MS = 400;
 const MIN_CHARS = 2;
@@ -14,21 +13,42 @@ export type TMDBMovie = {
   poster_path?: string | null;
 };
 
-
 export default function MovieRequestsPageService() {
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState<TMDBMovie[]>([]);
+  const [rawResults, setRawResults] = useState<TMDBMovie[]>([]);
+  const [addedIds, setAddedIds] = useState<Set<number>>(new Set());
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [searched, setSearched] = useState(false); // já buscou algo válido?
+  const [searched, setSearched] = useState(false);
 
+  // busca os ids dos filmes já adicionados, uma vez só
+  useEffect(() => {
+    const token = window.localStorage.getItem("userId");
+
+    async function loadAddedIds() {
+      try {
+        const res = await getData<number[]>(
+          "https://imdb-passione-backend.vercel.app/movies/list-ids",
+          token!
+        );
+        if (res?.statusCode === 200 && Array.isArray(res.data)) {
+          setAddedIds(new Set(res.data));
+        }
+      } catch {
+        // se falhar, a busca continua funcionando, só sem o filtro
+      }
+    }
+
+    loadAddedIds();
+  }, []);
+
+  // busca no TMDB com debounce
   useEffect(() => {
     const term = query.trim();
-    const token = window.localStorage.getItem("userId")
+    const token = window.localStorage.getItem("userId");
 
-    // campo vazio ou curto demais: limpa tudo e não busca
     if (term.length < MIN_CHARS) {
-      setResults([]);
+      setRawResults([]);
       setError(null);
       setLoading(false);
       setSearched(false);
@@ -37,16 +57,22 @@ export default function MovieRequestsPageService() {
 
     const controller = new AbortController();
 
-    // só dispara a requisição se a pessoa ficar parada por DEBOUNCE_MS
     const timer = setTimeout(async () => {
       try {
         setLoading(true);
         setError(null);
 
-        const res = await postData<TMDBMovie[]>('https://imdb-passione-backend.vercel.app/requests/search-movies', { movieName: encodeURIComponent(query)}, token!)
+        const res = await postData<TMDBMovie[]>(
+          "https://imdb-passione-backend.vercel.app/requests/search-movies",
+          { movieName: encodeURIComponent(query) },
+          token!
+        );
+
+        // ignora resposta de uma busca que já foi substituída por outra
+        if (controller.signal.aborted) return;
+
         if (res?.statusCode !== 200) throw new Error("Erro na busca");
-        const data: TMDBMovie[] = res?.data!;
-        setResults(data);
+        setRawResults(res?.data ?? []);
         setSearched(true);
       } catch (err) {
         if ((err as Error).name === "AbortError") return;
@@ -56,12 +82,17 @@ export default function MovieRequestsPageService() {
       }
     }, DEBOUNCE_MS);
 
-    // a cada nova digitação: cancela o timer pendente e a requisição em andamento
     return () => {
       clearTimeout(timer);
       controller.abort();
     };
   }, [query]);
+
+  // tira da lista os filmes que já estão no banco
+  const results = useMemo(
+    () => rawResults.filter((movie) => !addedIds.has(movie.id)),
+    [rawResults, addedIds]
+  );
 
   return { query, setQuery, results, loading, error, searched };
 }

@@ -21,7 +21,7 @@ export const Login = async (req: Request, res: Response) => {
             return res.status(Code.NOT_FOUND).send(new HttpResponse(Code.NOT_FOUND, Status.NOT_FOUND, 'Email ou senha incorretos'))
         }
     } catch (error: unknown) {
-        res.status(Code.BAD_REQUEST).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error));
+        res.status(Code.INTERNAL_SERVER_ERROR).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error));
     }
 }
 
@@ -36,7 +36,7 @@ export const Register = async (req: Request, res: Response) => {
         }
         return res.status(Code.CONFLICT).send(new HttpResponse(Code.CONFLICT, Status.CONFLICT, 'Email ou usuário já cadastrados'))
     } catch (error: unknown) {
-        res.status(Code.BAD_REQUEST).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error));
+        res.status(Code.INTERNAL_SERVER_ERROR).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error));
     }
 }
 
@@ -54,7 +54,7 @@ export const SendResetEmail = async (req: Request, res: Response) => {
             return res.status(Code.OK).send(new HttpResponse(Code.OK, Status.OK, "Se o email existir o link será enviado"))
         }
     } catch (error: unknown) {
-        res.status(Code.BAD_REQUEST).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error));
+        res.status(Code.INTERNAL_SERVER_ERROR).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error));
     }
 }
 
@@ -68,6 +68,6 @@ export const ResetUserPassword =  async (req: Request, res: Response) => {
         await collections.tokens?.deleteOne({ tokenHash })
         res.status(Code.OK).send(new HttpResponse(Code.OK, Status.OK, 'Senha alterada'))
     } catch (error: unknown) {
-        res.status(Code.BAD_REQUEST).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error));
+        res.status(Code.INTERNAL_SERVER_ERROR).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error));
     }
 }

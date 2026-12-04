@@ -15,7 +15,7 @@ export const GetUser = async (req: Request, res: Response) => {
         res.status(Code.OK).send(new HttpResponse<{ image: string, description: string, email: string, username: string}>(Code.OK, Status.OK, 'Usuário encontrado', 
             { image: user.image, description: user.description, email: user.email, username: user.username }))
     } catch (error: unknown) {
-        res.status(Code.BAD_REQUEST).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error))
+        res.status(Code.INTERNAL_SERVER_ERROR).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error))
     }
 }
 
@@ -24,7 +24,7 @@ export const GetAllUsers = async (req: Request, res: Response) => {
         const users = await collections.users?.find().toArray() as User[]
         res.status(Code.OK).send(new HttpResponse<User[]>(Code.OK, Status.OK, 'Todos os usuários encontrados', users))
     } catch (error: unknown) {
-        res.status(Code.BAD_REQUEST).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error))
+        res.status(Code.INTERNAL_SERVER_ERROR).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error))
     }
 }
 
@@ -34,7 +34,7 @@ export const DeleteUser = async (req: Request, res: Response) => {
         await collections.users?.deleteOne({ _id: new ObjectId(userId) })
         res.status(Code.NO_CONTENT).send(new HttpResponse(Code.NO_CONTENT, Status.NO_CONTENT, 'usuário deletado com sucesso'))
     } catch (error: unknown) {
-        res.status(Code.BAD_REQUEST).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error))
+        res.status(Code.INTERNAL_SERVER_ERROR).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error))
     }
 }
 
@@ -50,7 +50,7 @@ export const EditUser = async (req: Request, res: Response) => {
         })
         res.status(Code.NO_CONTENT).send(new HttpResponse(Code.NO_CONTENT, Status.NO_CONTENT, 'usuário editado com sucesso'))
     } catch (error: unknown) {
-        res.status(Code.BAD_REQUEST).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error))
+        res.status(Code.INTERNAL_SERVER_ERROR).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error))
     }
 }
 
@@ -62,7 +62,7 @@ export const ChangePassword =  async (req: Request, res: Response) => {
         await collections.users?.updateOne({ _id: new ObjectId(userId) }, { $set: { password: hashPassword }})
         res.status(Code.NO_CONTENT).send(new HttpResponse(Code.NO_CONTENT, Status.NO_CONTENT, 'Senha Alterada'))
     } catch (error: unknown) {
-        res.status(Code.BAD_REQUEST).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error))
+        res.status(Code.INTERNAL_SERVER_ERROR).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error))
     }
 }
 
@@ -73,7 +73,7 @@ export const ChangeUsername = async (req: Request, res: Response) => {
         await collections.users?.updateOne({ _id: new ObjectId(userId) }, { $set: { username } })
         res.status(Code.NO_CONTENT).send(new HttpResponse(Code.NO_CONTENT, Status.NO_CONTENT, 'Username alterado'))
     } catch (error: unknown) {
-        res.status(Code.BAD_REQUEST).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error))
+        res.status(Code.INTERNAL_SERVER_ERROR).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error))
     }
 }
 
@@ -84,7 +84,7 @@ export const ChangeDescription = async (req: Request, res: Response) => {
         await collections.users?.updateOne({ _id: new ObjectId(userId) }, { $set: { description } })
         res.status(Code.NO_CONTENT).send(new HttpResponse(Code.NO_CONTENT, Status.NO_CONTENT, 'Descrição alterada'))
     } catch (error: unknown) {
-        res.status(Code.BAD_REQUEST).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error))
+        res.status(Code.INTERNAL_SERVER_ERROR).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error))
     }
 }
 
@@ -95,6 +95,6 @@ export const ChangeImage = async (req: Request, res: Response) => {
         await collections.users?.updateOne({ _id: new ObjectId(userId) }, { $set: { image } })
         res.status(Code.NO_CONTENT).send(new HttpResponse(Code.NO_CONTENT, Status.NO_CONTENT, 'Imagem alterada'))
     } catch (error: unknown) {
-        res.status(Code.BAD_REQUEST).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error))
+        res.status(Code.INTERNAL_SERVER_ERROR).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error))
     }
 }

@@ -13,7 +13,7 @@ export const GetMovieReviews = async (req: Request, res: Response) => {
         const movieReviews = await collections.reviews?.find({ showId: new ObjectId(showId) }).toArray() as Review[]
         res.status(Code.OK).send(new HttpResponse<Review[]>(Code.OK, Status.OK, 'Reviews do filme encontradas', movieReviews))
     } catch (error: unknown) {
-        res.status(Code.BAD_REQUEST).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error))
+        res.status(Code.INTERNAL_SERVER_ERROR).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error))
     }
 }
 
@@ -23,7 +23,7 @@ export const GetSerieReviews = async (req: Request, res: Response) => {
         const serieReviews = await collections.reviews?.find({ showId: new ObjectId(showId) }).toArray() as Review[]
         res.status(Code.OK).send(new HttpResponse<Review[]>(Code.OK, Status.OK, 'Reviews do filme encontradas', serieReviews))
     } catch (error: unknown) {
-        res.status(Code.BAD_REQUEST).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error))
+        res.status(Code.INTERNAL_SERVER_ERROR).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error))
     }
 }
 
@@ -33,7 +33,7 @@ export const GetUserReviews = async (req: Request, res: Response) => {
         const userReviews = await collections.reviews?.find({ userId: new ObjectId(userId) }).toArray() as Review[]
         res.status(Code.OK).send(new HttpResponse<Review[]>(Code.OK, Status.OK, 'Reviews do usuário encontradas', userReviews))   
     } catch (error: unknown) {
-        res.status(Code.BAD_REQUEST).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error))
+        res.status(Code.INTERNAL_SERVER_ERROR).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error))
     }
 }
 
@@ -53,7 +53,7 @@ export const AddReview =  async (req: Request, res: Response) => {
         })
         res.status(Code.CREATED).send(new HttpResponse(Code.CREATED, Status.CREATED, "Review Adicionada com sucesso!"))
     } catch (error: unknown) {
-        res.status(Code.BAD_REQUEST).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error))
+        res.status(Code.INTERNAL_SERVER_ERROR).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error))
     }
 }
 
@@ -68,7 +68,7 @@ export const EditReview =  async (req: Request, res: Response) => {
         }})
         res.status(Code.NO_CONTENT).send(new HttpResponse(Code.NO_CONTENT, Status.NO_CONTENT, "Review Modificada com sucesso!"))
     } catch (error: unknown) {
-        res.status(Code.BAD_REQUEST).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error))
+        res.status(Code.INTERNAL_SERVER_ERROR).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error))
     }
 }
 
@@ -78,6 +78,6 @@ export const DeleteReview =  async (req: Request, res: Response) => {
         await collections.reviews?.deleteOne({ _id: new ObjectId(reviewId)})
         res.status(Code.NO_CONTENT).send(new HttpResponse(Code.NO_CONTENT, Status.NO_CONTENT, "Review Deletada com sucesso!"))
     } catch (error: unknown) {
-        res.status(Code.BAD_REQUEST).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error))
+        res.status(Code.INTERNAL_SERVER_ERROR).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error))
     }
 }

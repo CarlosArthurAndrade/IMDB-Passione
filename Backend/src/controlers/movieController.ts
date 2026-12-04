@@ -11,16 +11,16 @@ export const ListMovies = async (_req: Request, res: Response) => {
         const moviesList = await collections.movies?.find().toArray() as Movie[]
         res.status(Code.OK).send(new HttpResponse<Movie[]>(Code.OK, Status.OK, 'Filmes encontrados', moviesList))
     } catch (error: unknown) {
-        res.status(Code.BAD_REQUEST).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error));
+        res.status(Code.INTERNAL_SERVER_ERROR).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error));
     }
 }
 
 export const ListMoviesIds = async (_req: Request, res: Response) => {
     try {
-        const ids = await collections.movies?.distinct('_id')
-        res.status(Code.OK).send(new HttpResponse<ObjectId[]>(Code.OK, Status.OK, 'Filmes encontrados', ids))
+        const ids = await collections.movies?.distinct('tmdbId')
+        res.status(Code.OK).send(new HttpResponse<Number[]>(Code.OK, Status.OK, 'Filmes encontrados', ids))
     } catch (error: unknown) {
-        res.status(Code.BAD_REQUEST).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error));
+        res.status(Code.INTERNAL_SERVER_ERROR).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error));
     }
 }
 
@@ -30,7 +30,7 @@ export const GetMovieById = async (req: Request, res: Response) => {
         const movies = await collections.movies?.findOne({ _id: new ObjectId(id)}) as Movie
         res.status(Code.OK).send(new HttpResponse<Movie>(Code.OK, Status.OK, 'Filme encontrado', movies))
     } catch (error: unknown) {
-        res.status(Code.BAD_REQUEST).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error));
+        res.status(Code.INTERNAL_SERVER_ERROR).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error));
     }
 }
 
@@ -40,7 +40,7 @@ export const AddMovie = async (req: Request, res: Response) => {
         await collections.movies?.insertOne(newMovie)
         res.status(Code.CREATED).send(new HttpResponse(Code.CREATED, Status.CREATED, "Filme adicionado"))
     } catch (error: unknown) {
-        res.status(Code.BAD_REQUEST).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error));
+        res.status(Code.INTERNAL_SERVER_ERROR).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error));
     }
 }
 
@@ -57,7 +57,7 @@ export const EditMovie =  async (req: Request, res: Response) => {
         }
         res.status(Code.NO_CONTENT).send(new HttpResponse(Code.NO_CONTENT, Status.NO_CONTENT, "Filme modificado"))
     } catch (error: unknown) {
-        res.status(Code.BAD_REQUEST).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error));
+        res.status(Code.INTERNAL_SERVER_ERROR).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error));
     }
 }
 
@@ -67,6 +67,6 @@ export const DeleteMovie =  async (req: Request, res: Response) => {
         await collections.movies?.deleteOne({ _id: new ObjectId(movieId) })
         res.status(Code.NO_CONTENT).send(new HttpResponse(Code.NO_CONTENT, Status.NO_CONTENT, "Filme deletado"))
     } catch (error: unknown) {
-        res.status(Code.BAD_REQUEST).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error));
+        res.status(Code.INTERNAL_SERVER_ERROR).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error));
     }
 }

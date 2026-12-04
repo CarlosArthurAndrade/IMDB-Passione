@@ -10,7 +10,7 @@ export const GetMovieList = async (req: Request, res: Response) => {
         const moviesData = await getMoviesList(movieName)
         res.status(Code.OK).send(new HttpResponse(Code.OK, Status.OK, 'Filmes encontrados', moviesData))
     } catch(error){
-        res.status(Code.BAD_REQUEST).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error));
+        res.status(Code.INTERNAL_SERVER_ERROR).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error));
     }
 }
 
@@ -20,7 +20,7 @@ export const GetMovieById = async (req: Request, res: Response) => {
         const requestedMovie = await getMovieDataById(movieId)
         res.status(Code.OK).send(new HttpResponse(Code.OK, Status.OK, 'Filme encontrado', requestedMovie))
     } catch(error){
-        res.status(Code.BAD_REQUEST).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error));
+        res.status(Code.INTERNAL_SERVER_ERROR).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error));
     }
 }
 
@@ -30,7 +30,7 @@ export const GetSeriesList = async (req: Request, res: Response) => {
         const seriesData = await getSerieList(serieName)
         res.status(Code.OK).send(new HttpResponse(Code.OK, Status.OK, 'Séries encontradas', seriesData))
     } catch(error){
-        res.status(Code.BAD_REQUEST).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error));
+        res.status(Code.INTERNAL_SERVER_ERROR).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error));
     }
 }
 
@@ -40,6 +40,6 @@ export const GetSerieById = async (req: Request, res: Response) => {
         const requestedSerie = await getSerieDataById(serieId)
         res.status(Code.OK).send(new HttpResponse(Code.OK, Status.OK, 'Série encontrada', requestedSerie))
     } catch(error){
-        res.status(Code.BAD_REQUEST).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error));
+        res.status(Code.INTERNAL_SERVER_ERROR).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error));
     }
 }
