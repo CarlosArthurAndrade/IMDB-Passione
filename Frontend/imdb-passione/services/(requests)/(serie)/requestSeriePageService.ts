@@ -1,38 +1,42 @@
 "use client"
+import { getData, postData } from "@/services/utils/httpRequests/httpRequests"; // ajuste o caminho
 import { useEffect, useMemo, useState } from "react";
-import { getData, postData } from "../utils/httpRequests/httpRequests";
+import { TagItem } from "../(movie)/requestedMoviePageService";
 
 const DEBOUNCE_MS = 400;
 const MIN_CHARS = 2;
 
-export type TMDBMovie = {
+export interface TMDBSearchSerieItem {
   id: number;
-  title: string;
-  overview?: string;
-  release_date?: string;
-  poster_path?: string | null;
-};
+  name: string;
+  posterHorizontal: string;
+  posterVertical: string;
+  overview: string;
+  first_air_date: string;
+  tags: TagItem[];
+  in_production: boolean;
+  status: string;
+}
 
-export default function MovieRequestsPageService() {
+export default function SerieRequestsPageService() {
   const [query, setQuery] = useState("");
-  const [rawResults, setRawResults] = useState<TMDBMovie[]>([]);
+  const [rawResults, setRawResults] = useState<TMDBSearchSerieItem[]>([]);
   const [addedIds, setAddedIds] = useState<Set<number>>(new Set());
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [searched, setSearched] = useState(false);
 
-  // busca os ids dos filmes já adicionados, uma vez só
+  // busca os ids das séries já adicionadas, uma vez só
   useEffect(() => {
     const token = window.localStorage.getItem("userId");
 
     async function loadAddedIds() {
       try {
         const res = await getData<number[]>(
-          "https://imdb-passione-backend.vercel.app/movies/list-ids",
+          "https://imdb-passione-backend.vercel.app/series/list-ids",
           token!
         );
         if (res?.statusCode === 200 && Array.isArray(res.data)) {
-          console.log(res.data)
           setAddedIds(new Set(res.data));
         }
       } catch {
@@ -63,9 +67,9 @@ export default function MovieRequestsPageService() {
         setLoading(true);
         setError(null);
 
-        const res = await postData<TMDBMovie[]>(
-          "https://imdb-passione-backend.vercel.app/requests/search-movies",
-          { movieName: encodeURIComponent(query) },
+        const res = await postData<TMDBSearchSerieItem[]>(
+          "https://imdb-passione-backend.vercel.app/requests/search-series",
+          { serieName: encodeURIComponent(query) },
           token!
         );
 
@@ -89,9 +93,9 @@ export default function MovieRequestsPageService() {
     };
   }, [query]);
 
-  // tira da lista os filmes que já estão no banco
+  // tira da lista as séries que já estão no banco
   const results = useMemo(
-    () => rawResults.filter((movie) => !addedIds.has(movie.id)),
+    () => rawResults.filter((serie) => !addedIds.has(serie.id)),
     [rawResults, addedIds]
   );
 

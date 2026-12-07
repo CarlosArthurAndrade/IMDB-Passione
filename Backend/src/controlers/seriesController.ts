@@ -15,6 +15,15 @@ export const ListSeries = async (_req: Request, res: Response) => {
     }
 }
 
+export const ListSeriesIds = async (_req: Request, res: Response) => {
+    try {
+        const ids = await collections.series?.distinct('tmdbId')
+        res.status(Code.OK).send(new HttpResponse<Number[]>(Code.OK, Status.OK, 'Séries Encontradas', ids))
+    } catch (error: unknown) {
+        res.status(Code.INTERNAL_SERVER_ERROR).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error));
+    }
+}
+
 export const GetSerieById = async (req: Request, res: Response) => {
     try {
         const { id } = req.body
@@ -27,8 +36,12 @@ export const GetSerieById = async (req: Request, res: Response) => {
 
 export const AddSerie = async (req: Request, res: Response) => {
     try {
-        const newMSerie = req.body
-        await collections.series?.insertOne(newMSerie)
+        const newSerie = req.body
+        const search = await collections.movies?.findOne({ tmdbId: newSerie.tmdbId })
+        if(search) {
+            return res.status(Code.CONFLICT).json({ message: "Série já adicionada" })
+        }
+        await collections.series?.insertOne(newSerie)
         res.status(Code.CREATED).send(new HttpResponse(Code.CREATED, Status.CREATED, "Série adicionada"))
     } catch (error: unknown) {
         res.status(Code.BAD_REQUEST).send(new HttpResponse(Code.INTERNAL_SERVER_ERROR, Status.INTERNAL_SERVER_ERROR, 'Ocorreu um erro', error));

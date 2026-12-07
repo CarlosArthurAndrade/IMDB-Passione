@@ -1,5 +1,6 @@
 "use client"
-import MovieDetailsPage from "@/components/(details)/movieDetailsPage"
+
+import MovieDetailsPage from "@/components/pages/(details)/movieDetailsPage"
 import MovieDetailsPageService from "@/services/(details)/movieDetailsPageService"
 
 export default function MovieDetails() {

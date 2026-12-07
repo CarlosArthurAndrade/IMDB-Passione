@@ -1,5 +1,5 @@
 "use client"
-import MovieRequstsPage from "@/components/pages/(requests)/requestMoviePage"
+import MovieRequstsPage from "@/components/pages/(requests)/(movie)/requestMoviePage"
 import MovieRequestsPageService from "@/services/(requests)/requestMoviePageService"
 
 export default function MovieRequests() {

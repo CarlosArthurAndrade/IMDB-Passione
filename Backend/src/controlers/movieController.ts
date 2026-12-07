@@ -37,6 +37,10 @@ export const GetMovieById = async (req: Request, res: Response) => {
 export const AddMovie = async (req: Request, res: Response) => {
     try {
         const newMovie = req.body
+        const search = await collections.movies?.findOne({ tmdbId: newMovie.tmdbId })
+        if(search) {
+            return res.status(Code.CONFLICT).json({ message: "Filme já adicionado" })
+        }
         await collections.movies?.insertOne(newMovie)
         res.status(Code.CREATED).send(new HttpResponse(Code.CREATED, Status.CREATED, "Filme adicionado"))
     } catch (error: unknown) {
