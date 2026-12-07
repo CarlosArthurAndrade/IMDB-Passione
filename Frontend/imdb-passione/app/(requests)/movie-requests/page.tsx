@@ -1,6 +1,7 @@
 "use client"
 import MovieRequstsPage from "@/components/pages/(requests)/(movie)/requestMoviePage"
-import MovieRequestsPageService from "@/services/(requests)/requestMoviePageService"
+import MovieRequestsPageService from "@/services/(requests)/(movie)/requestMoviePageService"
+
 
 export default function MovieRequests() {
     const { query, setQuery, searched, results, loading, error } = MovieRequestsPageService()

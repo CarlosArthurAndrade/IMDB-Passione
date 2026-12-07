@@ -9,7 +9,9 @@ export const getMoviesList = async (title: string) => {
             `https://api.themoviedb.org/3/search/movie?query=${title}&include_adult=true&language=pt-BR&page=1`, 
             { headers: { Authorization: `Bearer ${process.env.TMDB_KEY}` }
         }).then(resp => resp.json()) as TMDBMovieSearchResult
-        return response.results
+        return response.results.sort(
+            (a, b) => b.popularity - a.popularity
+            )
     } catch(err) {
         console.error(err)
     }
@@ -34,7 +36,9 @@ export const getSerieList = async (name: string) => {
             `https://api.themoviedb.org/3/search/tv?query=${name}include_adult=false&language=pt-BR&page=1`
         ).then(resp => resp.json()) as TMDBSerie1SearchResult
 
-        return response
+        return response.results.sort(
+            (a, b) => b.popularity - a.popularity
+            )
     } catch(err){
         console.log(err)
     }

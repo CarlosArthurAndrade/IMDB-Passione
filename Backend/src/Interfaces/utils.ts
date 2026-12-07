@@ -6,6 +6,7 @@ export interface TMDBSearchMovieItem {
     genres: TagItem[],
     overview: string,
     poster_path: string,
+    popularity: number
     backdrop_path: string
     release_date: string,
     title: string
@@ -15,6 +16,7 @@ export interface TMDBSearchSerieItem {
     name: string
     posterHorizontal: string
     posterVertical: string
+    popularity: number
     overview: string
     first_air_date: string
     tags: TagItem[]

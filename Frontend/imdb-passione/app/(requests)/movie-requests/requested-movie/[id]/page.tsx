@@ -1,6 +1,6 @@
 "use client"
 import RequestedMoviePage from "@/components/pages/(requests)/(movie)/requestedMoviePage";
-import RequestedMoviePageService from "@/services/(requests)/requestedMoviePageService";
+import RequestedMoviePageService from "@/services/(requests)/(movie)/requestedMoviePageService";
 
 
 export default function RequestedMovie() {
