@@ -1,5 +1,5 @@
 "use client"
-import SerieDetailsPage from "@/components/(details)/serieDetailsPage";
+import SerieDetailsPage from "@/components/pages/(details)/serieDetailsPage";
 import SerieDetailsPageService from "@/services/(details)/serieDetaisPageService";
 
 export default function SerieDetails() {
